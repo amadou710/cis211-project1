@@ -10,27 +10,102 @@ st.set_page_config(page_title="Learning Portfolio", layout="centered")
 
 def home_page():
     st.title("Learning Portfolio")
-    st.caption("Student demonstration. Use a fictional persona or a public alias.")
-    # TODO 3: Add your introduction, a list of at least four skills displayed
-    # with a loop, and a profile dictionary with three labeled key-value pairs.
-    st.info("Starter Home page: replace this message with your content.")
+    st.subheader("Steve Brown")
+    st.write(
+        "I am Steve Brown, a fictional software developer based in a fictional "
+        "campus community. I build clear, useful Python applications and enjoy "
+        "turning classroom problems into approachable interactive experiences. "
+        "My portfolio highlights practical web tools, thoughtful data "
+        "presentation, and reliable calculation logic. I am available for small "
+        "freelance projects that need straightforward Python development or "
+        "Streamlit interfaces."
+    )
+
+    st.subheader("Skills")
+    skills = ["Python", "Streamlit", "Data visualization", "Problem solving", "Git"]
+    for skill in skills:
+        st.write(f"- {skill}")
+
+    st.subheader("Profile")
+    profile = {
+        "Role": "Software Developer",
+        "Primary language": "Python",
+        "Availability": "Freelance projects",
+    }
+    for label, value in profile.items():
+        st.write(f"{label}: {value}")
 
 
 def coursework_page():
     st.title("Coursework Showcase")
-    # TODO 4: Describe two earlier CIS 211 labs. Explain the purpose, relevant
-    # Python/Streamlit concepts, and what YOU learned. Do not expose grades.
-    st.info("Starter Coursework page: add two accurate lab descriptions.")
+    st.subheader("Lab 4: Campus Gaming Club")
+    st.write(
+        "This lab built an interactive Streamlit web page for a fictional campus gaming club."
+        " It used Python dictionaries and lists to organize club details and activity information."
+        " Markdown formatting made headings, schedules, and descriptions easier to present."
+        " I learned how to convert structured Python data into a dynamic, readable user experience."
+    )
+
+    st.subheader("Lab 2: Event Order Calculator")
+    st.write(
+        "This lab built an interactive Streamlit order calculator that helped create a dynamic quote."
+        " Sidebar controls collected the attendee, package, and budget choices."
+        " Python pricing, discount logic, multi-column summaries, and data visualizations showed how inputs changed the final estimate."
+        " I learned how to connect widgets to calculations and present the result clearly."
+    )
 
 
 def planner_page():
     st.title("Campus Event Budget Planner")
     st.caption("Fictional estimate only. No bookings, payments, or records are saved by this app.")
-    # TODO 5: Add attendees, package, room, budget, and show-chart controls.
-    # TODO 6: Call calculate_event_cost and budget_balance with current inputs.
-    # TODO 7: Show the four cost amounts, remaining budget, and clear status.
-    # TODO 8: Use a table and an optional chart of the two actual cost components.
-    st.info("Starter Planner page: controls and calculations are not implemented yet.")
+
+    attendees = st.number_input("Attendees", min_value=1, max_value=200, value=1, step=1)
+    package = st.selectbox("Refreshment package", list(REFRESHMENT_PRICES.keys()))
+    room = st.selectbox("Room", list(ROOM_FEES.keys()))
+    budget = st.number_input(
+        "Budget ($)",
+        min_value=0.00,
+        max_value=2000.00,
+        value=100.00,
+        step=0.01,
+        format="%.2f",
+    )
+    show_chart = st.checkbox("Show cost chart")
+
+    # Both calculations run on every committed widget change; no calculate button is needed.
+    costs = calculate_event_cost(attendees, package, room)
+    remaining = budget_balance(budget, costs["total"])
+
+    st.subheader("Quote")
+    col1, col2, col3, col4 = st.columns(4)
+    col1.metric("Refreshment subtotal", f"${costs['subtotal']:.2f}")
+    col2.metric("Refreshment discount", f"${costs['discount']:.2f}")
+    col3.metric("Room fee", f"${costs['room_fee']:.2f}")
+    col4.metric("Total", f"${costs['total']:.2f}")
+
+    st.metric("Remaining budget", f"${remaining:.2f}")
+    if remaining >= 0:
+        status = "Within budget"
+        if remaining == 0:
+            status += " - exactly enough money"
+        st.success(status)
+    else:
+        st.error("Over budget")
+
+    # The table has only the two bill components, and refreshments reflect the discount.
+    refreshment_cost = round(costs["subtotal"] - costs["discount"], 2)
+    quote_table = [
+        {"Cost component": "Refreshments after discount", "Amount": refreshment_cost},
+        {"Cost component": "Room fee", "Amount": costs["room_fee"]},
+    ]
+    st.table(quote_table)
+
+    if show_chart:
+        st.bar_chart(
+            quote_table,
+            x="Cost component",
+            y="Amount",
+        )
 
 
 # Supplied navigation: these three callbacks are the app's three pages.
