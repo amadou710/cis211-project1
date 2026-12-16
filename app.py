@@ -92,6 +92,23 @@ def planner_page():
     else:
         st.error("Over budget")
 
+    with st.expander("How this is calculated"):
+        # Each line shows only the operation used for that quote amount.
+        st.write(
+            f"Subtotal = {attendees} attendees × "
+            f"${REFRESHMENT_PRICES[package]:.2f} per attendee"
+        )
+        if attendees >= 50:
+            st.write(f"Discount = ${costs['subtotal']:.2f} × 10%")
+        else:
+            st.write("Discount = $0.00 (fewer than 50 attendees)")
+        st.write(f"Room fee = ${costs['room_fee']:.2f} fixed fee")
+        st.write(
+            f"Total = ${costs['subtotal']:.2f} - "
+            f"${costs['discount']:.2f} + ${costs['room_fee']:.2f}"
+        )
+        st.write(f"Remaining budget = ${budget:.2f} - ${costs['total']:.2f}")
+
     # The table has only the two bill components, and refreshments reflect the discount.
     refreshment_cost = round(costs["subtotal"] - costs["discount"], 2)
     quote_table = [
