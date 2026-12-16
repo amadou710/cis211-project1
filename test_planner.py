@@ -40,6 +40,9 @@ class PlannerTests(unittest.TestCase):
     def test_T8(self):
         self.check_case(1, 'Premium', 'Campus room', 0.0, [5.0, 0.0, 0.0, 5.0, -5.0])
 
+    def test_T9(self):
+        self.check_case(10, 'Standard', 'Campus room', 50.0, [35.0, 0.0, 0.0, 35.0, 15.0])
+
     def test_B1_balance(self):
         self.assertAlmostEqual(budget_balance(100.0, 99.99), 0.01, places=2)
 
