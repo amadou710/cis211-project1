@@ -1,32 +1,21 @@
 # Project #1: AI-assisted learning portfolio
 
-This is the **incomplete student starter**, not a finished project.
-Complete the TODO sections using the Project #1 guide and PROJECT_SPEC.md.
+This Streamlit portfolio presents fictional software developer Steve Brown and two
+earlier coursework labs. The Event Planner is a fictional calculator that quotes
+refreshments and a room fee; it does not book an event, take payment, or save records.
 
-## Files
-- app.py: supplied three-page navigation and incomplete page bodies.
-- planner.py: fixed sample rates and two incomplete calculation functions.
-- requirements.txt: Streamlit dependency declaration.
-- test_planner.py: supplied checks; failures are expected before the functions are completed.
-- PROJECT_SPEC.md: assignment rules; keep unchanged.
+## Pages
+- Home: introduction, skills, and profile.
+- Coursework: summaries of Lab 2 and Lab 4.
+- Event Planner: bounded attendance, package, room, and budget controls with live totals,
+  a quote table, and an optional two-component chart.
 
 ## Run in a Python-enabled Codespace
 ```sh
 python -m pip install -r requirements.txt
 python -m streamlit run app.py --server.address 0.0.0.0 --server.port 8501
 ```
-Use the forwarded port 8501 to preview. The preview URL is not the final public deployment.
-Run the calculation checks in another terminal:
+Use the forwarded port 8501 to preview. Run the calculation checks in another terminal:
 ```sh
 python -m unittest -v test_planner.py
 ```
-
-## Finish this README before submission
-Replace this section with your app purpose and audience, page descriptions, actual live
-Streamlit URL, how to run the app, supplied/AI-assisted material credits, and known limits.
-Keep an accurate statement that the rates are fictional and the app does not book an
-event, take payment, or save a customer record. AI use is for development; this app
-must NOT require a model API key or an AI subscription to run.
-
-Only public-safe source belongs here. Put your private report, AI log, screenshots,
-and identification details in Brightspace, not GitHub. Preserve earlier lab repositories.
